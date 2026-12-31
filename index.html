@@ -241,6 +241,45 @@ footer{text-align:center;padding:35px 15px;color:#dcb9dc}
 .step-hidden{display:none!important}
 .letter-line{min-height:1em;animation:appear .8s ease both}
 .letter .sign{animation:appear 1s ease both}
+#party{
+ position:fixed;
+ inset:0;
+ z-index:900;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ background:#0d0618ee;
+ cursor:pointer;
+ animation:fadeIn .6s ease both;
+}
+#party h2{
+ position:relative;
+ z-index:2;
+ font:700 clamp(2.1rem,10vw,4.5rem)/1.25 Poppins,sans-serif;
+ color:#ffd5ed;
+ text-shadow:0 0 20px #ff77b7,0 0 45px #c78aff;
+ margin:12px 0;
+ animation:popIn 1s cubic-bezier(.2,.8,.3,1.5) both,glow 1.5s 1s ease-in-out infinite alternate;
+}
+#party h2+h2{color:#ffe59a;animation-delay:.9s,1.9s}
+.spark{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ pointer-events:none;
+ animation:burst 1.4s cubic-bezier(.1,.7,.3,1) forwards;
+}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.2) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes burst{
+ from{transform:translate(0,0) scale(1.3);opacity:1}
+ to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}
+}
 </style>
 </head>
 
@@ -414,11 +453,46 @@ function answer(question,correct){
    document.getElementById('q'+current).style.display='block';
   }else{
    document.getElementById('giftResult').style.display='block';
+   setTimeout(celebrate,6000);
    document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
   }
  }else{
   alert('উফ! আরেকবার ভাবো মহারাণী 😜💜');
  }
+}
+
+function firework(party){
+ const colors=['#ff77b7','#c78aff','#ffe59a','#7de3ff','#ffffff'];
+ const x=10+Math.random()*80;
+ const y=10+Math.random()*70;
+ const color=colors[Math.floor(Math.random()*colors.length)];
+ for(let i=0;i<36;i++){
+  const spark=document.createElement('span');
+  spark.className='spark';
+  const angle=i/36*Math.PI*2;
+  const distance=60+Math.random()*90;
+  spark.style.left=x+'%';
+  spark.style.top=y+'%';
+  spark.style.background=color;
+  spark.style.boxShadow='0 0 10px '+color;
+  spark.style.setProperty('--x',Math.cos(angle)*distance+'px');
+  spark.style.setProperty('--y',Math.sin(angle)*distance+'px');
+  party.appendChild(spark);
+  setTimeout(()=>spark.remove(),1500);
+ }
+}
+
+function celebrate(){
+ const party=document.createElement('div');
+ party.id='party';
+ party.innerHTML='<h2>Happy Anniversary 💜</h2><h2>Happy New Year 🎉</h2>';
+ document.body.appendChild(party);
+ firework(party);
+ const timer=setInterval(()=>firework(party),450);
+ party.addEventListener('click',()=>{
+  clearInterval(timer);
+  party.remove();
+ });
 }
 
 function createHeart(){
