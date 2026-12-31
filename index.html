@@ -377,10 +377,10 @@ footer{text-align:center;padding:35px 15px;color:#dcb9dc}
   </div>
 
   <div class="question" id="q3" style="display:none">
-   <h3>৩. জানুয়ারিতে অনিক রাজশাহীতে কয় রাত থাকবে?</h3>
-   <button class="option" onclick="answer(3,0)">১ রাত</button>
-   <button class="option" onclick="answer(3,1)">২ রাত</button>
-   <button class="option" onclick="answer(3,0)">৩ রাত</button>
+   <h3>৩. কোন প্রাণি রিন্তার বেশী পছন্দ</h3>
+   <button class="option" onclick="answer(3,1)">Doggy</button>
+   <button class="option" onclick="answer(3,1)">Doggy</button>
+   <button class="option" onclick="answer(3,1)">Doggy</button>
   </div>
 
   <div id="giftResult">
@@ -532,6 +532,15 @@ steps.forEach((section,i)=>{
  });
  wrap.appendChild(button);
  section.appendChild(wrap);
+
+ if(section.id==='memories'){
+  const seen=new Set();
+  wrap.classList.add('step-hidden');
+  yearButtons.forEach(year=>year.addEventListener('click',()=>{
+   seen.add(year.dataset.year);
+   if(seen.size===yearButtons.length)wrap.classList.remove('step-hidden');
+  }));
+ }
 });
 footer.classList.add('step-hidden');
 </script>
